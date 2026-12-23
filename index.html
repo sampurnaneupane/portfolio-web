@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sampurna Neupane | Portfolio</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Devanagari -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,7 +13,7 @@
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS -->
+
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
     tailwind.config = {
@@ -42,7 +42,7 @@
     };
   </script>
 
-  <!-- Lucide Icons -->
+ 
   <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
@@ -98,13 +98,13 @@
       border-color: var(--border-color);
     }
 
-    /* Subtle dot grid background */
+   
     .hero-grid {
       background-image: radial-gradient(rgba(255, 107, 107, 0.16) 1.2px, transparent 1.2px);
       background-size: 28px 28px;
     }
 
-    /* Typing cursor animation */
+  
     .typing-cursor {
       display: inline-block;
       width: 3px;
@@ -120,7 +120,7 @@
       50%, 100% { opacity: 0; }
     }
 
-    /* Scroll reveal animation */
+   
     .reveal {
       opacity: 0;
       transform: translateY(24px);
@@ -132,13 +132,13 @@
       transform: translateY(0);
     }
 
-    /* Progress bar animation */
+   
     .skill-bar-fill {
       width: 0%;
       transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* Toast animation */
+   
     @keyframes slideInToast {
       from { transform: translateY(20px); opacity: 0; }
       to { transform: translateY(0); opacity: 1; }
@@ -147,7 +147,7 @@
       animation: slideInToast 0.3s ease forwards;
     }
 
-    /* Gradient Coral Text */
+   
     .text-coral-gradient {
       background: linear-gradient(135deg, #FF6B6B 0%, #FB7185 100%);
       -webkit-background-clip: text;
@@ -157,11 +157,11 @@
 </head>
 <body class="font-sans antialiased">
 
-  <!-- ==================== STICKY NAVBAR ==================== -->
+  
   <header class="sticky top-0 z-50 backdrop-blur-md bg-white/80 dark:bg-navy-900/85 border-b border-theme transition-colors duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="flex items-center justify-between h-16 md:h-20 gap-2">
-        <!-- Brand Logo -->
+       
         <a href="#home" class="flex items-center gap-2.5 group shrink-0">
           <div class="w-9 h-9 md:w-10 md:h-10 rounded-xl bg-gradient-to-br from-coral-500 to-coral-400 text-white font-display font-extrabold flex items-center justify-center shadow-lg shadow-coral-500/25 group-hover:scale-105 transition-transform">
             SN
@@ -171,7 +171,7 @@
           </span>
         </a>
 
-        <!-- Desktop Navigation Links -->
+       
         <nav class="hidden lg:flex items-center gap-6 text-sm font-medium">
           <a href="#about" class="text-muted hover:text-coral-500 transition-colors" data-i18n="navAbout">About</a>
           <a href="#skills" class="text-muted hover:text-coral-500 transition-colors" data-i18n="navSkills">Skills</a>
@@ -181,9 +181,9 @@
           <a href="#feedback" class="text-muted hover:text-coral-500 transition-colors" data-i18n="navFeedback">Feedback</a>
         </nav>
 
-        <!-- Utilities: NPT Clock, Lang Switch, Dark Mode, Mobile Menu -->
+       
         <div class="flex items-center gap-2 sm:gap-3">
-          <!-- Live Nepal Standard Time Clock -->
+         
           <div
             class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold theme-subtle border border-theme"
             title="Nepal Standard Time (Asia/Kathmandu, UTC+5:45)"
@@ -193,7 +193,7 @@
             <span class="text-muted font-normal" data-i18n="nptBadge">NPT</span>
           </div>
 
-          <!-- Language Switcher -->
+        
           <button
             id="lang-toggle"
             class="px-3 py-1.5 rounded-full text-xs font-bold border border-coral-500/40 bg-coral-500/10 text-coral-500 hover:bg-coral-500 hover:text-white transition-all cursor-pointer"
@@ -202,7 +202,7 @@
             <span id="lang-toggle-label">नेपाली</span>
           </button>
 
-          <!-- Dark / Light Mode Toggle -->
+         
           <button
             id="theme-toggle"
             class="p-2 rounded-full theme-subtle border border-theme hover:border-coral-500 transition-colors cursor-pointer"
@@ -212,7 +212,7 @@
             <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-coral-400"></i>
           </button>
 
-          <!-- Mobile Hamburger -->
+         
           <button
             id="mobile-menu-btn"
             class="lg:hidden p-2 rounded-xl theme-subtle border border-theme hover:border-coral-500 transition-colors cursor-pointer"
@@ -223,9 +223,9 @@
         </div>
       </div>
 
-      <!-- Mobile Dropdown Menu -->
+     
       <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-theme">
-        <!-- Mobile NPT Clock -->
+       
         <div class="flex items-center justify-center gap-2 py-2 mb-2 rounded-xl theme-subtle text-xs font-semibold">
           <span class="w-2 h-2 rounded-full bg-coral-500 animate-pulse"></span>
           <span id="npt-clock-mobile">--:--:--</span>
@@ -243,16 +243,16 @@
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
+ 
   <section id="home" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
-    <!-- Decorative Background Elements -->
+    
     <div class="absolute inset-0 hero-grid opacity-50 pointer-events-none"></div>
     <div class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-coral-500/15 rounded-full blur-3xl pointer-events-none"></div>
     <div class="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-navy-800/15 dark:bg-coral-400/10 rounded-full blur-3xl pointer-events-none"></div>
 
     <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Content -->
+        
         <div class="lg:col-span-7 text-center lg:text-left">
           <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-coral-500/10 border border-coral-500/30 text-coral-500 text-xs sm:text-sm font-semibold mb-6">
             <i data-lucide="sparkles" class="w-4 h-4"></i>
@@ -264,7 +264,7 @@
             <span class="text-coral-gradient" data-i18n="heroName">Sampurna Neupane</span>
           </h1>
 
-          <!-- Dynamic Typing Subtitle -->
+         
           <div class="text-xl sm:text-2xl lg:text-3xl font-display font-bold mb-6 min-h-[2.4rem]">
             <span id="typing-text"></span><span class="typing-cursor"></span>
           </div>
@@ -273,7 +273,7 @@
             Originally from the scenic hills of Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I blend technology, music, and literature as a B.Sc. CSIT student passionate about crafting digital experiences and playing traditional melodies.
           </p>
 
-          <!-- CTA Buttons -->
+         
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
             <a
               href="#connect"
@@ -291,7 +291,7 @@
             </a>
           </div>
 
-          <!-- Quick Info Badges -->
+        
           <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
             <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card text-xs sm:text-sm font-medium">
               <i data-lucide="calendar" class="w-4 h-4 text-coral-500"></i>
@@ -308,13 +308,13 @@
           </div>
         </div>
 
-        <!-- Right Visual Card -->
+        
         <div class="lg:col-span-5 flex justify-center">
           <div class="relative w-full max-w-sm">
-            <!-- Rotating Gradient Ring -->
+          
             <div class="absolute inset-0 bg-gradient-to-tr from-navy-800 via-coral-500 to-coral-400 rounded-3xl blur-xl opacity-30"></div>
             <div class="relative theme-card rounded-3xl p-6 sm:p-8 shadow-2xl">
-              <!-- Avatar Monogram -->
+            
               <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-navy-900 to-navy-800 border-2 border-coral-500/40 flex items-center justify-center shadow-xl mb-6 relative">
                 <span class="font-display text-4xl font-extrabold text-coral-400">SN</span>
                 <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-coral-500 text-white flex items-center justify-center shadow-md" title="Musician & Coder">
@@ -327,7 +327,7 @@
                 <p class="text-sm text-coral-500 font-medium mt-1" data-i18n="cardSubtitle">B.Sc. CSIT • Far Western University</p>
               </div>
 
-              <!-- Mini Highlights -->
+           
               <div class="space-y-3 text-sm">
                 <div class="flex items-center justify-between p-3 rounded-xl theme-subtle">
                   <span class="text-muted flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-coral-500"></i><span data-i18n="miniFocus">Focus</span></span>
@@ -349,7 +349,7 @@
     </div>
   </section>
 
-  <!-- ==================== ABOUT & QUICK STATS ==================== -->
+ 
   <section id="about" class="py-16 sm:py-20 reveal">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="text-center max-w-2xl mx-auto mb-12">
@@ -357,7 +357,7 @@
         <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2" data-i18n="aboutTitle">About Me</h2>
       </div>
 
-      <!-- Personal Details Card -->
+     
       <div class="theme-card rounded-3xl p-6 sm:p-10 mb-10">
         <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
           <div class="p-4 rounded-2xl theme-subtle">
@@ -394,7 +394,7 @@
         </div>
       </div>
 
-      <!-- Animated Stat Counters -->
+     
       <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
         <div class="theme-card rounded-2xl p-6 text-center">
           <div class="font-display text-3xl sm:text-4xl font-extrabold text-coral-500 counter" data-target="5" data-suffix="+">0+</div>
