@@ -5,7 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sampurna Neupane | Portfolio</title>
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -13,7 +12,6 @@
     rel="stylesheet"
   />
 
-  <!-- Cozy Theme Variables + Reliable Base Layout (works with or without Tailwind CDN) -->
   <style>
     :root {
       --bg: #FAF6F1;
@@ -26,6 +24,7 @@
       --sage: #6B8E78;
       --amber: #D99B52;
       --border: #E5D9CC;
+      --glow: rgba(200, 109, 81, 0.14);
     }
 
     html.dark {
@@ -39,16 +38,20 @@
       --sage: #84A992;
       --amber: #E5AE68;
       --border: #3E332E;
+      --glow: rgba(224, 137, 99, 0.16);
     }
 
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
       margin: 0;
       padding: 0;
-      background: var(--bg);
+      background:
+        radial-gradient(circle at 12% 8%, var(--glow), transparent 42%),
+        radial-gradient(circle at 88% 22%, rgba(107, 142, 120, 0.10), transparent 40%),
+        var(--bg);
       color: var(--text);
       font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
-      line-height: 1.6;
+      line-height: 1.65;
       transition: background-color 0.25s ease, color 0.25s ease;
     }
 
@@ -65,12 +68,11 @@
       padding: 0 20px;
     }
 
-    /* Header */
     header {
       position: sticky;
       top: 0;
       z-index: 40;
-      backdrop-filter: blur(12px);
+      backdrop-filter: blur(14px);
       background: color-mix(in srgb, var(--bg) 86%, transparent);
       border-bottom: 1px solid var(--border);
     }
@@ -90,15 +92,16 @@
       font-size: 18px;
     }
     .brand-badge {
-      width: 36px;
-      height: 36px;
-      border-radius: 12px;
+      width: 38px;
+      height: 38px;
+      border-radius: 13px;
       display: grid;
       place-items: center;
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--amber));
       color: #fff;
       font-size: 14px;
-      font-weight: 700;
+      font-weight: 800;
+      box-shadow: 0 6px 16px var(--glow);
     }
     nav {
       display: flex;
@@ -107,6 +110,7 @@
       font-size: 14px;
       color: var(--muted);
     }
+    nav a { padding: 4px 0; }
     nav a:hover { color: var(--accent); }
     .nav-controls {
       display: flex;
@@ -136,23 +140,26 @@
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.16s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
     }
-    .btn:hover { border-color: var(--accent); }
+    .btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
     .btn-primary {
-      background: var(--accent);
+      background: linear-gradient(135deg, var(--accent), var(--accent-hover));
       border-color: var(--accent);
       color: #fff;
+      box-shadow: 0 8px 20px var(--glow);
     }
-    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-primary:hover { filter: brightness(1.04); }
 
-    /* Sections */
-    section { padding: 64px 0; }
+    section { padding: 66px 0; }
     .section-head { margin-bottom: 28px; }
     .eyebrow {
       font-size: 12px;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.09em;
       color: var(--accent);
       font-weight: 700;
       margin-bottom: 6px;
@@ -160,19 +167,22 @@
     .section-title { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
     .muted { color: var(--muted); }
 
-    /* Cards & Grids */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 20px;
+      border-radius: 22px;
       padding: 24px;
-      box-shadow: 0 8px 24px rgba(44, 34, 30, 0.05);
+      box-shadow: 0 10px 28px rgba(44, 34, 30, 0.05);
+      transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .card:hover {
+      border-color: color-mix(in srgb, var(--accent) 55%, var(--border));
+      transform: translateY(-2px);
     }
     .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
 
-    /* Hero */
     .hero-grid {
       display: grid;
       grid-template-columns: 1.35fr 0.9fr;
@@ -195,7 +205,7 @@
     .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
     .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; }
     .pill {
-      padding: 7px 12px;
+      padding: 7px 13px;
       border-radius: 999px;
       background: var(--surface-2);
       border: 1px solid var(--border);
@@ -204,16 +214,35 @@
     }
     .profile-card { text-align: center; }
     .avatar {
-      width: 88px;
-      height: 88px;
+      width: 92px;
+      height: 92px;
       margin: 0 auto 14px;
-      border-radius: 24px;
+      border-radius: 26px;
       display: grid;
       place-items: center;
-      font-size: 30px;
+      font-size: 32px;
       font-weight: 800;
       color: #fff;
       background: linear-gradient(135deg, var(--accent), var(--amber));
+      box-shadow: 0 12px 26px var(--glow);
+    }
+    .status-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 10px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--sage) 16%, transparent);
+      color: var(--sage);
+    }
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--sage);
     }
     .mini-stats {
       display: grid;
@@ -231,7 +260,6 @@
     .mini-stat strong { display: block; font-size: 13px; color: var(--accent); }
     .mini-stat span { font-size: 12px; color: var(--muted); }
 
-    /* Tabs */
     .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
     .tab-btn.active {
       background: var(--accent);
@@ -249,7 +277,18 @@
       color: var(--sage);
     }
 
-    /* Timeline */
+    .icon-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
     .timeline {
       position: relative;
       padding-left: 26px;
@@ -270,7 +309,6 @@
       border: 3px solid var(--bg);
     }
 
-    /* Form & Feedback */
     input, textarea {
       width: 100%;
       padding: 12px 14px;
@@ -291,7 +329,6 @@
     }
     .feedback-list { display: grid; gap: 12px; max-height: 420px; overflow-y: auto; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -305,7 +342,6 @@
     .modal-backdrop.open { display: grid; }
     .modal-box { max-width: 540px; width: 100%; }
 
-    /* Toast */
     .toast {
       position: fixed;
       bottom: 22px;
@@ -324,6 +360,17 @@
     }
     .toast.show { opacity: 1; transform: translateY(0); }
 
+    .top-btn {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+    }
+    .top-btn.show { opacity: 1; pointer-events: auto; }
+
     footer {
       border-top: 1px solid var(--border);
       padding: 28px 0;
@@ -339,7 +386,6 @@
   </style>
 </head>
 <body>
-  <!-- Navbar -->
   <header>
     <div class="container nav-wrap">
       <a href="#top" class="brand">
@@ -349,6 +395,7 @@
 
       <nav>
         <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#interests" data-i18n="navInterests">Interests</a>
         <a href="#skills" data-i18n="navSkills">Skills</a>
         <a href="#education" data-i18n="navEducation">Education</a>
         <a href="#books" data-i18n="navBooks">Books</a>
@@ -365,20 +412,19 @@
   </header>
 
   <main id="top">
-    <!-- Hero -->
     <section id="about">
       <div class="container hero-grid">
         <div>
-          <div class="eyebrow" data-i18n="heroEyebrow">B.Sc. CSIT Student • Musician • Reader</div>
+          <div class="eyebrow" data-i18n="heroEyebrow">B.Sc. CSIT Student • Hiker • Musician • Reader</div>
           <h1 class="hero-title" data-i18n="heroName">Sampurna Neupane</h1>
           <div class="typing-line" id="typingText"></div>
           <p class="muted" data-i18n="heroBio">
-            Originally from Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I enjoy blending computer science, traditional Nepali musical instruments, and thoughtful literature.
+            Originally from Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I love hitting scenic hiking trails, playing traditional Nepali musical instruments, writing code, and reading thoughtful stories.
           </p>
 
           <div class="cta-row">
             <a href="#connect" class="btn btn-primary" data-i18n="ctaConnect">Connect With Me</a>
-            <a href="#skills" class="btn" data-i18n="ctaSkills">Explore Skills</a>
+            <a href="#interests" class="btn" data-i18n="ctaInterests">Hiking &amp; Lifestyle</a>
             <button type="button" class="btn" id="copyEmailBtn" data-i18n="copyEmail">Copy Email</button>
           </div>
 
@@ -386,6 +432,7 @@
             <span class="pill" data-i18n="dobPill">DOB: 2064/04/13 BS</span>
             <span class="pill" data-i18n="addrPill">Bhimeshwor-6, Dolakha</span>
             <span class="pill" data-i18n="livePill">Living in Kathmandu, Nepal</span>
+            <span class="pill" data-i18n="hikePill">🥾 Hiking Lover</span>
           </div>
         </div>
 
@@ -395,25 +442,54 @@
           <p class="muted" style="font-size:14px; margin-top:4px;" data-i18n="cardSub">
             B.Sc. CSIT • Far Western University
           </p>
+          <div class="status-chip">
+            <span class="status-dot"></span>
+            <span data-i18n="statusText">Open to collaborations &amp; trail chats</span>
+          </div>
           <div class="mini-stats">
             <div class="mini-stat">
-              <strong data-i18n="stat1Title">Music</strong>
-              <span data-i18n="stat1Sub">Harmonium, Madal</span>
+              <strong data-i18n="stat1Title">Trails</strong>
+              <span data-i18n="stat1Sub">Hills &amp; Views</span>
             </div>
             <div class="mini-stat">
-              <strong data-i18n="stat2Title">Code</strong>
-              <span data-i18n="stat2Sub">HTML, C, JS, SQL</span>
+              <strong data-i18n="stat2Title">Music</strong>
+              <span data-i18n="stat2Sub">Harmonium, Madal</span>
             </div>
             <div class="mini-stat">
-              <strong data-i18n="stat3Title">Books</strong>
-              <span data-i18n="stat3Sub">2 Read</span>
+              <strong data-i18n="stat3Title">Code</strong>
+              <span data-i18n="stat3Sub">HTML, C, JS, SQL</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Skills -->
+    <section id="interests">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="intEyebrow">Beyond the Screen</div>
+          <h2 class="section-title" data-i18n="intTitle">Hiking &amp; Everyday Interests</h2>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="icon-badge">🥾</div>
+            <h3 data-i18n="int1Title">Hiking &amp; Trekking Lover</h3>
+            <p class="muted" style="margin-top:8px;" data-i18n="int1Desc">
+              Fresh mountain air, ridge walks around Dolakha and Kathmandu hills, sunrise viewpoints, and slow-paced weekend hikes.
+            </p>
+          </div>
+          <div class="card">
+            <div class="icon-badge">🎶</div>
+            <h3 data-i18n="int2Title">Music &amp; Literature</h3>
+            <p class="muted" style="margin-top:8px;" data-i18n="int2Desc">
+              Practicing harmonium, madal, octapad, and flute after coursework, paired with Nepali novels and reflective essays.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <section id="skills">
       <div class="container">
         <div class="section-head">
@@ -432,7 +508,6 @@
       </div>
     </section>
 
-    <!-- Education -->
     <section id="education">
       <div class="container">
         <div class="section-head">
@@ -457,7 +532,6 @@
       </div>
     </section>
 
-    <!-- Books -->
     <section id="books">
       <div class="container">
         <div class="section-head">
@@ -489,7 +563,6 @@
       </div>
     </section>
 
-    <!-- Connect -->
     <section id="connect">
       <div class="container">
         <div class="section-head">
@@ -498,9 +571,9 @@
         </div>
 
         <div class="grid-4">
-          <a class="card" href="https://instagram.com/sampurna__10" target="_blank" rel="noreferrer">
+          <a class="card" href="https://www.instagram.com/sampurna___10?knvt=NWllczJlOW1hdXVu" target="_blank" rel="noreferrer">
             <strong>Instagram</strong>
-            <div class="muted">@sampurna__10</div>
+            <div class="muted">@sampurna___10</div>
           </a>
           <a class="card" href="https://facebook.com" target="_blank" rel="noreferrer">
             <strong>Facebook</strong>
@@ -522,7 +595,6 @@
       </div>
     </section>
 
-    <!-- Feedback -->
     <section id="feedback">
       <div class="container">
         <div class="section-head">
@@ -558,7 +630,8 @@
     </div>
   </footer>
 
-  <!-- Book Modal -->
+  <button type="button" class="btn top-btn" id="topBtn" aria-label="Scroll to top">↑ Top</button>
+
   <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true">
     <div class="card modal-box">
       <h3 id="modalTitle"></h3>
@@ -567,7 +640,6 @@
     </div>
   </div>
 
-  <!-- Toast -->
   <div class="toast" id="toast"></div>
 
   <script>
@@ -580,17 +652,23 @@
     const i18n = {
       en: {
         brandName: "Sampurna Neupane",
-        navAbout: "About", navSkills: "Skills", navEducation: "Education",
+        navAbout: "About", navInterests: "Interests", navSkills: "Skills", navEducation: "Education",
         navBooks: "Books", navConnect: "Connect", navFeedback: "Feedback",
-        heroEyebrow: "B.Sc. CSIT Student • Musician • Reader",
+        heroEyebrow: "B.Sc. CSIT Student • Hiker • Musician • Reader",
         heroName: "Sampurna Neupane",
-        heroBio: "Originally from Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I enjoy blending computer science, traditional Nepali musical instruments, and thoughtful literature.",
-        ctaConnect: "Connect With Me", ctaSkills: "Explore Skills", copyEmail: "Copy Email",
-        dobPill: "DOB: 2064/04/13 BS", addrPill: "Bhimeshwor-6, Dolakha", livePill: "Living in Kathmandu, Nepal",
+        heroBio: "Originally from Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I love hitting scenic hiking trails, playing traditional Nepali musical instruments, writing code, and reading thoughtful stories.",
+        ctaConnect: "Connect With Me", ctaInterests: "Hiking & Lifestyle", copyEmail: "Copy Email",
+        dobPill: "DOB: 2064/04/13 BS", addrPill: "Bhimeshwor-6, Dolakha", livePill: "Living in Kathmandu, Nepal", hikePill: "🥾 Hiking Lover",
         cardSub: "B.Sc. CSIT • Far Western University",
-        stat1Title: "Music", stat1Sub: "Harmonium, Madal",
-        stat2Title: "Code", stat2Sub: "HTML, C, JS, SQL",
-        stat3Title: "Books", stat3Sub: "2 Read",
+        statusText: "Open to collaborations & trail chats",
+        stat1Title: "Trails", stat1Sub: "Hills & Views",
+        stat2Title: "Music", stat2Sub: "Harmonium, Madal",
+        stat3Title: "Code", stat3Sub: "HTML, C, JS, SQL",
+        intEyebrow: "Beyond the Screen", intTitle: "Hiking & Everyday Interests",
+        int1Title: "Hiking & Trekking Lover",
+        int1Desc: "Fresh mountain air, ridge walks around Dolakha and Kathmandu hills, sunrise viewpoints, and slow-paced weekend hikes.",
+        int2Title: "Music & Literature",
+        int2Desc: "Practicing harmonium, madal, octapad, and flute after coursework, paired with Nepali novels and reflective essays.",
         skillsEyebrow: "Capabilities", skillsTitle: "Skills & Craft",
         tabAll: "All", tabMusic: "Musical Instruments", tabComputer: "Computer Basics", tabCoding: "Programming",
         eduEyebrow: "Journey", eduTitle: "Academic Background",
@@ -609,7 +687,7 @@
         fbMsgLabel: "Message", fbSubmit: "Send Feedback", fbRecent: "Recent Feedback",
         copyright: "Copyright Sampurna Neupane 2026",
         clockPrefix: "NPT",
-        roles: ["B.Sc. CSIT Student", "Harmonium & Madal Player", "Web & C Programmer", "Book Reader"],
+        roles: ["B.Sc. CSIT Student", "Hiking & Trail Lover", "Harmonium & Madal Player", "Web & C Programmer"],
         emailCopied: "Email copied: sampurnan02@gmail.com",
         feedbackSaved: "Feedback posted!",
         books: {
@@ -618,18 +696,24 @@
         }
       },
       ne: {
-        brandName: "सम्पर्ण न्यौपाने",
-        navAbout: "परिचय", navSkills: "सीपहरू", navEducation: "शैक्षिक पृष्ठभूमि",
+        brandName: "सम्पुर्ण न्यौपाने",
+        navAbout: "परिचय", navInterests: "रुचि", navSkills: "सीपहरू", navEducation: "शैक्षिक पृष्ठभूमि",
         navBooks: "पुस्तकहरू", navConnect: "सम्पर्क", navFeedback: "प्रतिक्रिया",
-        heroEyebrow: "बी.एस्सी. सीएसआइटी विद्यार्थी • वादक • पाठक",
-        heroName: "सम्पर्ण न्यौपाने",
-        heroBio: "स्थायी घर भीमेश्वर-६, दोलखा र हाल काठमाडौँ, नेपालमा बसोबास। म प्रविधि, मौलिक नेपाली बाजा र साहित्यलाई जोडेर रमाउँछु।",
-        ctaConnect: "सम्पर्क गर्नुहोस्", ctaSkills: "सीप हेर्नुहोस्", copyEmail: "इमेल कपी गर्नुहोस्",
-        dobPill: "जन्ममिति: २०६४/०४/१३ वि.सं.", addrPill: "भीमेश्वर-६, दोलखा", livePill: "हाल काठमाडौँ, नेपाल",
+        heroEyebrow: "बी.एस्सी. सीएसआइटी विद्यार्थी • हाइकर • वादक • पाठक",
+        heroName: "सम्पुर्ण न्यौपाने",
+        heroBio: "स्थायी घर भीमेश्वर-६, दोलखा र हाल काठमाडौँ, नेपालमा बसोबास। म हाइकिङ, मौलिक नेपाली बाजा, कोडिङ र साहित्यमा रमाउँछु।",
+        ctaConnect: "सम्पर्क गर्नुहोस्", ctaInterests: "हाइकिङ र जीवनशैली", copyEmail: "इमेल कपी गर्नुहोस्",
+        dobPill: "जन्ममिति: २०६४/०४/१३ वि.सं.", addrPill: "भीमेश्वर-६, दोलखा", livePill: "हाल काठमाडौँ, नेपाल", hikePill: "🥾 हाइकिङ प्रेमी",
         cardSub: "बी.एस्सी. सीएसआइटी • सुदूरपश्चिम विश्वविद्यालय",
-        stat1Title: "सङ्गीत", stat1Sub: "हार्मोनियम, मादल",
-        stat2Title: "कोडिङ", stat2Sub: "HTML, C, JS, SQL",
-        stat3Title: "पुस्तक", stat3Sub: "२ पठित",
+        statusText: "सहकार्य र यात्राका कुराकानीका लागि खुला",
+        stat1Title: "हाइकिङ", stat1Sub: "डाँडा र दृश्य",
+        stat2Title: "सङ्गीत", stat2Sub: "हार्मोनियम, मादल",
+        stat3Title: "कोडिङ", stat3Sub: "HTML, C, JS, SQL",
+        intEyebrow: "पढाइभन्दा बाहिर", intTitle: "हाइकिङ र दैनिक रुचिहरू",
+        int1Title: "हाइकिङ तथा ट्रेकिङ प्रेमी",
+        int1Desc: "दोलखा र काठमाडौँ वरपरका डाँडाकाँडा, बिहानीको घाम र शान्त पदयात्रा मलाई मन पर्छ।",
+        int2Title: "सङ्गीत र साहित्य",
+        int2Desc: "पढाइपछि हार्मोनियम, मादल, अक्टाप्याड र बाँसुरीसँगै नेपाली उपन्यास पढ्न मन पर्छ।",
         skillsEyebrow: "क्षमता", skillsTitle: "सीप तथा दक्षता",
         tabAll: "सबै", tabMusic: "बाजागाजा", tabComputer: "कम्प्युटर आधारभूत", tabCoding: "प्रोग्रामिङ",
         eduEyebrow: "यात्रा", eduTitle: "शैक्षिक पृष्ठभूमि",
@@ -648,7 +732,7 @@
         fbMsgLabel: "सन्देश", fbSubmit: "प्रतिक्रिया पठाउनुहोस्", fbRecent: "हालैका प्रतिक्रियाहरू",
         copyright: "Copyright Sampurna Neupane 2026",
         clockPrefix: "नेपाली समय",
-        roles: ["बी.एस्सी. सीएसआइटी विद्यार्थी", "हार्मोनियम तथा मादल वादक", "वेब र सी प्रोग्रामर", "पुस्तक पाठक"],
+        roles: ["बी.एस्सी. सीएसआइटी विद्यार्थी", "हाइकिङ प्रेमी", "हार्मोनियम तथा मादल वादक", "वेब र सी प्रोग्रामर"],
         emailCopied: "इमेल कपी भयो: sampurnan02@gmail.com",
         feedbackSaved: "प्रतिक्रिया सुरक्षित भयो!",
         books: {
@@ -720,7 +804,6 @@
       renderSkills();
     }
 
-    // Typing effect
     let roleIdx = 0, charIdx = 0, deleting = false;
     function typeLoop() {
       const roles = i18n[state.lang].roles;
@@ -738,7 +821,6 @@
       setTimeout(typeLoop, deleting ? 55 : 95);
     }
 
-    // Feedback wall
     function loadFeedback() {
       const saved = JSON.parse(localStorage.getItem("sn_feedback") || "[]");
       const list = document.getElementById("feedbackList");
@@ -806,6 +888,12 @@
     });
     document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
     modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    const topBtn = document.getElementById("topBtn");
+    window.addEventListener("scroll", () => {
+      topBtn.classList.toggle("show", window.scrollY > 360);
+    });
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 
     applyTheme();
     applyLang();
