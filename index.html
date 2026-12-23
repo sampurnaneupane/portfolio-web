@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -6,426 +5,814 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Sampurna Neupane | Portfolio</title>
 
-  <!-- Google Fonts: Plus Jakarta Sans, Inter & Noto Sans Devanagari -->
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
     rel="stylesheet"
   />
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            navy: {
-              950: '#1B1614',
-              900: '#261F1C',
-              800: '#2F2723',
-              700: '#3D332E',
-            },
-            coral: {
-              400: '#E08963',
-              500: '#C86D51',
-              600: '#A8543B',
-            },
-            sage: {
-              400: '#84A991',
-              500: '#6B8E78',
-            },
-            amber: {
-              400: '#E5AE6A',
-              500: '#D99B52',
-            },
-          },
-          fontFamily: {
-            sans: ['Inter', 'Noto Sans Devanagari', 'sans-serif'],
-            display: ['Plus Jakarta Sans', 'Noto Sans Devanagari', 'sans-serif'],
-          },
-        },
-      },
-    };
-  </script>
-
-  <!-- Lucide Icons -->
-  <script src="https://unpkg.com/lucide@latest"></script>
-
+  <!-- Cozy Theme Variables + Reliable Base Layout (works with or without Tailwind CDN) -->
   <style>
     :root {
-      --bg-primary: #FAF6F1;
-      --bg-card: #FFFFFF;
-      --bg-subtle: #F3ECE4;
-      --text-primary: #2C221E;
-      --text-secondary: #6E5F57;
-      --border-color: #E6DCD2;
+      --bg: #FAF6F1;
+      --surface: #FFFDF9;
+      --surface-2: #F2EAE1;
+      --text: #2C221E;
+      --muted: #6B5B53;
       --accent: #C86D51;
-      --accent-hover: #A8543B;
-      --secondary-accent: #6B8E78;
+      --accent-hover: #B25A3F;
+      --sage: #6B8E78;
+      --amber: #D99B52;
+      --border: #E5D9CC;
     }
 
     html.dark {
-      --bg-primary: #1B1614;
-      --bg-card: #261F1C;
-      --bg-subtle: #2F2723;
-      --text-primary: #F2EAE4;
-      --text-secondary: #A89B93;
-      --border-color: #3D332E;
+      --bg: #1B1614;
+      --surface: #261F1C;
+      --surface-2: #2F2723;
+      --text: #F2EAE4;
+      --muted: #C4B4AA;
       --accent: #E08963;
-      --accent-hover: #EE9E7A;
-      --secondary-accent: #84A991;
+      --accent-hover: #CE744E;
+      --sage: #84A992;
+      --amber: #E5AE68;
+      --border: #3E332E;
     }
 
-    body {
-      background-color: var(--bg-primary);
-      color: var(--text-primary);
-      transition: background-color 0.35s ease, color 0.35s ease;
-      overflow-x: hidden;
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: "Inter", "Noto Sans Devanagari", system-ui, -apple-system, sans-serif;
+      line-height: 1.6;
+      transition: background-color 0.25s ease, color 0.25s ease;
     }
 
-    .theme-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      box-shadow: 0 4px 20px -4px rgba(44, 34, 30, 0.06);
-      transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    h1, h2, h3, h4, .font-display {
+      font-family: "Plus Jakarta Sans", "Noto Sans Devanagari", sans-serif;
+      margin: 0;
     }
 
-    html.dark .theme-card {
-      box-shadow: 0 6px 24px -6px rgba(0, 0, 0, 0.35);
+    a { color: inherit; text-decoration: none; }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 20px;
     }
 
-    .theme-card:hover {
-      box-shadow: 0 14px 32px -10px rgba(200, 109, 81, 0.22);
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--bg) 86%, transparent);
+      border-bottom: 1px solid var(--border);
     }
-
-    html.dark .theme-card:hover {
-      box-shadow: 0 14px 32px -10px rgba(224, 137, 99, 0.22);
+    .nav-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
     }
-
-    .theme-subtle {
-      background-color: var(--bg-subtle);
-      transition: background-color 0.35s ease;
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
     }
-
-    .text-muted {
-      color: var(--text-secondary);
+    .brand-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: var(--accent);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
     }
-
-    .border-theme {
-      border-color: var(--border-color);
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 14px;
+      color: var(--muted);
     }
+    nav a:hover { color: var(--accent); }
+    .nav-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .clock-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:hover { border-color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
 
-    /* Subtle dot grid background */
+    /* Sections */
+    section { padding: 64px 0; }
+    .section-head { margin-bottom: 28px; }
+    .eyebrow {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .section-title { font-size: clamp(26px, 4vw, 36px); font-weight: 800; }
+    .muted { color: var(--muted); }
+
+    /* Cards & Grids */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      box-shadow: 0 8px 24px rgba(44, 34, 30, 0.05);
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+
+    /* Hero */
     .hero-grid {
-      background-image: radial-gradient(rgba(200, 109, 81, 0.2) 1.2px, transparent 1.2px);
-      background-size: 28px 28px;
+      display: grid;
+      grid-template-columns: 1.35fr 0.9fr;
+      gap: 28px;
+      align-items: center;
     }
+    .hero-title {
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 800;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+    .typing-line {
+      font-size: 18px;
+      font-weight: 600;
+      color: var(--accent);
+      min-height: 28px;
+      margin-bottom: 16px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; margin: 22px 0; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 10px; }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .profile-card { text-align: center; }
+    .avatar {
+      width: 88px;
+      height: 88px;
+      margin: 0 auto 14px;
+      border-radius: 24px;
+      display: grid;
+      place-items: center;
+      font-size: 30px;
+      font-weight: 800;
+      color: #fff;
+      background: linear-gradient(135deg, var(--accent), var(--amber));
+    }
+    .mini-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 18px;
+      text-align: left;
+    }
+    .mini-stat {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .mini-stat strong { display: block; font-size: 13px; color: var(--accent); }
+    .mini-stat span { font-size: 12px; color: var(--muted); }
 
-    /* Typing cursor animation */
-    .typing-cursor {
+    /* Tabs */
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 22px; }
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .tag {
       display: inline-block;
-      width: 3px;
-      height: 1.1em;
-      background-color: var(--accent);
-      margin-left: 4px;
-      vertical-align: middle;
-      animation: blink 0.8s infinite;
+      margin-top: 12px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: color-mix(in srgb, var(--sage) 18%, transparent);
+      color: var(--sage);
     }
 
-    @keyframes blink {
-      0%, 49% { opacity: 1; }
-      50%, 100% { opacity: 0; }
+    /* Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 26px;
+      border-left: 2px solid var(--border);
+      display: grid;
+      gap: 18px;
+    }
+    .timeline-item { position: relative; }
+    .timeline-item::before {
+      content: "";
+      position: absolute;
+      left: -33px;
+      top: 24px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--bg);
     }
 
-    /* Scroll reveal animation */
-    .reveal {
+    /* Form & Feedback */
+    input, textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 14px;
+      margin-top: 6px;
+    }
+    label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 12px; }
+    .feedback-item {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .feedback-list { display: grid; gap: 12px; max-height: 420px; overflow-y: auto; }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      place-items: center;
+      padding: 20px;
+      background: rgba(27, 22, 20, 0.65);
+      backdrop-filter: blur(6px);
+    }
+    .modal-backdrop.open { display: grid; }
+    .modal-box { max-width: 540px; width: 100%; }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 70;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 600;
       opacity: 0;
-      transform: translateY(24px);
-      transition: opacity 0.65s ease, transform 0.65s ease;
+      transform: translateY(10px);
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
     }
 
-    .reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Progress bar animation */
-    .skill-bar-fill {
-      width: 0%;
-      transition: width 1s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    /* Toast animation */
-    @keyframes slideInToast {
-      from { transform: translateY(20px); opacity: 0; }
-      to { transform: translateY(0); opacity: 1; }
-    }
-    .toast-enter {
-      animation: slideInToast 0.3s ease forwards;
-    }
-
-    /* Gradient Warm Terracotta Text */
-    .text-coral-gradient {
-      background: linear-gradient(135deg, #C86D51 0%, #D99B52 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    html.dark .text-coral-gradient {
-      background: linear-gradient(135deg, #E08963 0%, #E5AE6A 100%);
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
+    @media (max-width: 900px) {
+      .hero-grid, .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; }
+      nav { display: none; }
     }
   </style>
 </head>
-<body class="font-sans antialiased">
+<body>
+  <!-- Navbar -->
+  <header>
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">
+        <span class="brand-badge">SN</span>
+        <span data-i18n="brandName">Sampurna Neupane</span>
+      </a>
 
-  <!-- ==================== STICKY NAVBAR ==================== -->
-  <header class="sticky top-0 z-50 backdrop-blur-md bg-[#FAF6F1]/85 dark:bg-[#1B1614]/85 border-b border-theme transition-colors duration-300">
-          <div
-            class="hidden sm:flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold theme-subtle border border-theme"
-            title="Nepal Standard Time (Asia/Kathmandu, UTC+5:45)"
-          >
-            <span class="w-2 h-2 rounded-full bg-coral-500 animate-pulse"></span>
-            <span id="npt-clock">--:--:--</span>
-            <span class="text-muted font-normal" data-i18n="nptBadge">NPT</span>
-          </div>
+      <nav>
+        <a href="#about" data-i18n="navAbout">About</a>
+        <a href="#skills" data-i18n="navSkills">Skills</a>
+        <a href="#education" data-i18n="navEducation">Education</a>
+        <a href="#books" data-i18n="navBooks">Books</a>
+        <a href="#connect" data-i18n="navConnect">Connect</a>
+        <a href="#feedback" data-i18n="navFeedback">Feedback</a>
+      </nav>
 
-          <!-- Language Switcher -->
-          <button
-            id="lang-toggle"
-            class="px-3 py-1.5 rounded-full text-xs font-bold border border-coral-500/40 bg-coral-500/10 text-coral-500 hover:bg-coral-500 hover:text-white transition-all cursor-pointer"
-            aria-label="Switch Language"
-          >
-            <span id="lang-toggle-label">नेपाली</span>
-          </button>
-
-          <!-- Dark / Light Mode Toggle -->
-          <button
-            id="theme-toggle"
-            class="p-2 rounded-full theme-subtle border border-theme hover:border-coral-500 transition-colors cursor-pointer"
-            aria-label="Toggle Dark Mode"
-          >
-            <i data-lucide="moon" class="w-4 h-4 dark:hidden text-navy-800"></i>
-            <i data-lucide="sun" class="w-4 h-4 hidden dark:block text-coral-400"></i>
-          </button>
-
-          <!-- Mobile Hamburger -->
-          <button
-            id="mobile-menu-btn"
-            class="lg:hidden p-2 rounded-xl theme-subtle border border-theme hover:border-coral-500 transition-colors cursor-pointer"
-            aria-label="Open Menu"
-          >
-            <i data-lucide="menu" class="w-5 h-5"></i>
-          </button>
-        </div>
-      </div>
-
-      <!-- Mobile Dropdown Menu -->
-      <div id="mobile-menu" class="hidden lg:hidden pb-4 pt-2 border-t border-theme">
-        <!-- Mobile NPT Clock -->
-        <div class="flex items-center justify-center gap-2 py-2 mb-2 rounded-xl theme-subtle text-xs font-semibold">
-          <span class="w-2 h-2 rounded-full bg-coral-500 animate-pulse"></span>
-          <span id="npt-clock-mobile">--:--:--</span>
-          <span class="text-muted font-normal" data-i18n="nptBadge">NPT</span>
-        </div>
-        <div class="grid grid-cols-2 gap-2 text-sm font-medium">
-          <a href="#about" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-coral-500/10 hover:text-coral-500" data-i18n="navAbout">About</a>
-          <a href="#skills" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-coral-500/10 hover:text-coral-500" data-i18n="navSkills">Skills</a>
-          <a href="#academics" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-coral-500/10 hover:text-coral-500" data-i18n="navAcademics">Academics</a>
-          <a href="#books" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-coral-500/10 hover:text-coral-500" data-i18n="navBooks">Books</a>
-          <a href="#connect" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-coral-500/10 hover:text-coral-500" data-i18n="navConnect">Connect</a>
-          <a href="#feedback" class="mobile-nav-link px-3 py-2 rounded-lg hover:bg-coral-500/10 hover:text-coral-500" data-i18n="navFeedback">Feedback</a>
-        </div>
+      <div class="nav-controls">
+        <div class="clock-pill" id="nepalClock">NPT: Loading...</div>
+        <button type="button" class="btn" id="langToggle">नेपाली</button>
+        <button type="button" class="btn" id="themeToggle" aria-label="Toggle theme">🌙</button>
       </div>
     </div>
   </header>
 
-  <!-- ==================== HERO SECTION ==================== -->
-  <section id="home" class="relative overflow-hidden py-16 sm:py-24 lg:py-28">
-    <!-- Decorative Background Elements -->
-    <div class="absolute inset-0 hero-grid opacity-55 pointer-events-none"></div>
-    <div class="absolute -top-24 -right-24 w-72 sm:w-96 h-72 sm:h-96 bg-amber-500/15 rounded-full blur-3xl pointer-events-none"></div>
-    <div class="absolute -bottom-24 -left-24 w-72 sm:w-96 h-72 sm:h-96 bg-sage-500/15 dark:bg-coral-400/10 rounded-full blur-3xl pointer-events-none"></div>
-
-    <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="grid lg:grid-cols-12 gap-12 items-center">
-        <!-- Left Content -->
-        <div class="lg:col-span-7 text-center lg:text-left">
-          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-coral-500/10 border border-coral-500/30 text-coral-500 text-xs sm:text-sm font-semibold mb-6">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span data-i18n="heroBadge">Welcome to my digital space</span>
-          </div>
-
-          <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-4">
-            <span class="block text-xl sm:text-2xl font-semibold text-muted mb-2" data-i18n="heroGreeting">Namaste, I am</span>
-            <span class="text-coral-gradient" data-i18n="heroName">Sampurna Neupane</span>
-          </h1>
-
-          <!-- Dynamic Typing Subtitle -->
-          <div class="text-xl sm:text-2xl lg:text-3xl font-display font-bold mb-6 min-h-[2.4rem]">
-            <span id="typing-text"></span><span class="typing-cursor"></span>
-          </div>
-
-          <p class="text-base sm:text-lg text-muted max-w-2xl mx-auto lg:mx-0 mb-8 leading-relaxed" data-i18n="heroIntro">
-            Originally from the scenic hills of Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I blend technology, music, and literature as a B.Sc. CSIT student passionate about crafting digital experiences and playing traditional melodies.
+  <main id="top">
+    <!-- Hero -->
+    <section id="about">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow" data-i18n="heroEyebrow">B.Sc. CSIT Student • Musician • Reader</div>
+          <h1 class="hero-title" data-i18n="heroName">Sampurna Neupane</h1>
+          <div class="typing-line" id="typingText"></div>
+          <p class="muted" data-i18n="heroBio">
+            Originally from Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I enjoy blending computer science, traditional Nepali musical instruments, and thoughtful literature.
           </p>
 
-          <!-- CTA Buttons -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 mb-10">
-            <a
-              href="#connect"
-              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl bg-coral-500 hover:bg-coral-400 text-white font-semibold shadow-lg shadow-coral-500/30 hover:-translate-y-0.5 transition-all"
-            >
-              <i data-lucide="send" class="w-4 h-4"></i>
-              <span data-i18n="ctaConnect">Connect With Me</span>
-            </a>
-            <a
-              href="#skills"
-              class="inline-flex items-center gap-2 px-7 py-3.5 rounded-2xl theme-card font-semibold hover:border-coral-500 hover:text-coral-500 hover:-translate-y-0.5 transition-all"
-            >
-              <i data-lucide="layers" class="w-4 h-4"></i>
-              <span data-i18n="ctaSkills">Explore My Skills</span>
-            </a>
+          <div class="cta-row">
+            <a href="#connect" class="btn btn-primary" data-i18n="ctaConnect">Connect With Me</a>
+            <a href="#skills" class="btn" data-i18n="ctaSkills">Explore Skills</a>
+            <button type="button" class="btn" id="copyEmailBtn" data-i18n="copyEmail">Copy Email</button>
           </div>
 
-          <!-- Quick Info Badges -->
-          <div class="flex flex-wrap items-center justify-center lg:justify-start gap-3">
-            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card text-xs sm:text-sm font-medium">
-              <i data-lucide="calendar" class="w-4 h-4 text-coral-500"></i>
-              <span data-i18n="badgeDob">DOB: 2064/04/13 BS</span>
-            </div>
-            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card text-xs sm:text-sm font-medium">
-              <i data-lucide="home" class="w-4 h-4 text-coral-500"></i>
-              <span data-i18n="badgeHome">Bhimeshwor-6, Dolakha</span>
-            </div>
-            <div class="flex items-center gap-2 px-3.5 py-2 rounded-xl theme-card text-xs sm:text-sm font-medium">
-              <i data-lucide="map-pin" class="w-4 h-4 text-coral-500"></i>
-              <span data-i18n="badgeCurrent">Kathmandu, Nepal</span>
-            </div>
+          <div class="meta-pills">
+            <span class="pill" data-i18n="dobPill">DOB: 2064/04/13 BS</span>
+            <span class="pill" data-i18n="addrPill">Bhimeshwor-6, Dolakha</span>
+            <span class="pill" data-i18n="livePill">Living in Kathmandu, Nepal</span>
           </div>
         </div>
 
-        <!-- Right Visual Card -->
-        <div class="lg:col-span-5 flex justify-center">
-          <div class="relative w-full max-w-sm">
-            <!-- Soft Warm Gradient Glow -->
-            <div class="absolute inset-0 bg-gradient-to-tr from-sage-500/40 via-coral-500/50 to-amber-500/40 rounded-3xl blur-xl opacity-35"></div>
-            <div class="relative theme-card rounded-3xl p-6 sm:p-8 shadow-2xl">
-              <!-- Avatar Monogram -->
-              <div class="w-28 h-28 mx-auto rounded-3xl bg-gradient-to-br from-[#2C221E] to-[#3D332E] border-2 border-coral-500/40 flex items-center justify-center shadow-xl mb-6 relative">
-                <span class="font-display text-4xl font-extrabold text-amber-400">SN</span>
-                <span class="absolute -bottom-2 -right-2 w-8 h-8 rounded-full bg-coral-500 text-white flex items-center justify-center shadow-md" title="Musician & Coder">
-                  <i data-lucide="music" class="w-4 h-4"></i>
-                </span>
-              </div>
-
-              <div class="text-center mb-6">
-                <h2 class="font-display text-xl font-bold" data-i18n="heroName">Sampurna Neupane</h2>
-                <p class="text-sm text-coral-500 font-medium mt-1" data-i18n="cardSubtitle">B.Sc. CSIT • Far Western University</p>
-              </div>
-
-              <!-- Mini Highlights -->
-              <div class="space-y-3 text-sm">
-                <div class="flex items-center justify-between p-3 rounded-xl theme-subtle">
-                  <span class="text-muted flex items-center gap-2"><i data-lucide="code-2" class="w-4 h-4 text-coral-500"></i><span data-i18n="miniFocus">Focus</span></span>
-                  <span class="font-semibold" data-i18n="miniFocusVal">Web & CSIT</span>
-                </div>
-                <div class="flex items-center justify-between p-3 rounded-xl theme-subtle">
-                  <span class="text-muted flex items-center gap-2"><i data-lucide="music-2" class="w-4 h-4 text-coral-500"></i><span data-i18n="miniPassion">Passion</span></span>
-                  <span class="font-semibold" data-i18n="miniPassionVal">Instruments</span>
-                </div>
-                <div class="flex items-center justify-between p-3 rounded-xl theme-subtle">
-                  <span class="text-muted flex items-center gap-2"><i data-lucide="book-open" class="w-4 h-4 text-coral-500"></i><span data-i18n="miniHobby">Reading</span></span>
-                  <span class="font-semibold" data-i18n="miniHobbyVal">Nepali Literature</span>
-                </div>
-              </div>
+        <div class="card profile-card">
+          <div class="avatar">SN</div>
+          <h2 class="font-display" data-i18n="heroName">Sampurna Neupane</h2>
+          <p class="muted" style="font-size:14px; margin-top:4px;" data-i18n="cardSub">
+            B.Sc. CSIT • Far Western University
+          </p>
+          <div class="mini-stats">
+            <div class="mini-stat">
+              <strong data-i18n="stat1Title">Music</strong>
+              <span data-i18n="stat1Sub">Harmonium, Madal</span>
+            </div>
+            <div class="mini-stat">
+              <strong data-i18n="stat2Title">Code</strong>
+              <span data-i18n="stat2Sub">HTML, C, JS, SQL</span>
+            </div>
+            <div class="mini-stat">
+              <strong data-i18n="stat3Title">Books</strong>
+              <span data-i18n="stat3Sub">2 Read</span>
             </div>
           </div>
         </div>
       </div>
+    </section>
+
+    <!-- Skills -->
+    <section id="skills">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="skillsEyebrow">Capabilities</div>
+          <h2 class="section-title" data-i18n="skillsTitle">Skills &amp; Craft</h2>
+        </div>
+
+        <div class="tabs">
+          <button type="button" class="btn tab-btn active" data-tab="all" data-i18n="tabAll">All</button>
+          <button type="button" class="btn tab-btn" data-tab="music" data-i18n="tabMusic">Musical Instruments</button>
+          <button type="button" class="btn tab-btn" data-tab="computer" data-i18n="tabComputer">Computer Basics</button>
+          <button type="button" class="btn tab-btn" data-tab="coding" data-i18n="tabCoding">Programming</button>
+        </div>
+
+        <div class="grid-3" id="skillsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Education -->
+    <section id="education">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="eduEyebrow">Journey</div>
+          <h2 class="section-title" data-i18n="eduTitle">Academic Background</h2>
+        </div>
+
+        <div class="timeline">
+          <div class="card timeline-item">
+            <h3 data-i18n="edu3Title">Bachelor in Computer Science and Information Technology (B.Sc. CSIT)</h3>
+            <p class="muted" style="margin-top:6px;" data-i18n="edu3Place">Far Western University • Currently Enrolled</p>
+          </div>
+          <div class="card timeline-item">
+            <h3 data-i18n="edu2Title">Class 11 &amp; 12</h3>
+            <p class="muted" style="margin-top:6px;" data-i18n="edu2Place">Nobel Academy, New Baneshwor, Kathmandu</p>
+          </div>
+          <div class="card timeline-item">
+            <h3 data-i18n="edu1Title">Up to Class 10</h3>
+            <p class="muted" style="margin-top:6px;" data-i18n="edu1Place">The Rising Star School, Charikot, Dolakha</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Books -->
+    <section id="books">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="booksEyebrow">Reading Corner</div>
+          <h2 class="section-title" data-i18n="booksTitle">Books I've Read</h2>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <h3 data-i18n="book1Title">Ritto Aakash (रित्तो आकाश)</h3>
+            <p class="muted" style="margin-top:8px;" data-i18n="book1Desc">
+              A reflective Nepali literary read exploring emotion, longing, and quiet human moments.
+            </p>
+            <button type="button" class="btn" style="margin-top:14px;" data-book="ritto" data-i18n="readNote">
+              Read Notes
+            </button>
+          </article>
+
+          <article class="card">
+            <h3 data-i18n="book2Title">Ek Sarko Maya (एक सर्को माया)</h3>
+            <p class="muted" style="margin-top:8px;" data-i18n="book2Desc">
+              A memorable Nepali novel by GS Paudel known for its relationships and unexpected turns.
+            </p>
+            <button type="button" class="btn" style="margin-top:14px;" data-book="ekSarko" data-i18n="readNote">
+              Read Notes
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Connect -->
+    <section id="connect">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="connectEyebrow">Social &amp; Links</div>
+          <h2 class="section-title" data-i18n="connectTitle">Connect With Me</h2>
+        </div>
+
+        <div class="grid-4">
+          <a class="card" href="https://instagram.com/sampurna__10" target="_blank" rel="noreferrer">
+            <strong>Instagram</strong>
+            <div class="muted">@sampurna__10</div>
+          </a>
+          <a class="card" href="https://facebook.com" target="_blank" rel="noreferrer">
+            <strong>Facebook</strong>
+            <div class="muted">Sampurna Neupane</div>
+          </a>
+          <a class="card" href="https://linkedin.com/in/sampurnaneupane" target="_blank" rel="noreferrer">
+            <strong>LinkedIn</strong>
+            <div class="muted">sampurnaneupane</div>
+          </a>
+          <a class="card" href="https://github.com/sampurnaneupane" target="_blank" rel="noreferrer">
+            <strong>GitHub</strong>
+            <div class="muted">sampurnaneupane</div>
+          </a>
+        </div>
+        <div class="card" style="margin-top:14px;">
+          <strong data-i18n="emailLabel">Email:</strong>
+          <a href="mailto:sampurnan02@gmail.com" style="color:var(--accent); font-weight:600;">sampurnan02@gmail.com</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Feedback -->
+    <section id="feedback">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow" data-i18n="fbEyebrow">Guestbook</div>
+          <h2 class="section-title" data-i18n="fbTitle">Feedback</h2>
+        </div>
+
+        <div class="grid-2">
+          <form class="card" id="feedbackForm">
+            <label>
+              <span data-i18n="fbNameLabel">Your Name</span>
+              <input type="text" id="fbName" required placeholder="e.g. Aarav" />
+            </label>
+            <label>
+              <span data-i18n="fbMsgLabel">Message</span>
+              <textarea id="fbMessage" rows="4" required placeholder="Write your feedback..."></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary" data-i18n="fbSubmit">Send Feedback</button>
+          </form>
+
+          <div class="card">
+            <h3 style="margin-bottom:12px;" data-i18n="fbRecent">Recent Feedback</h3>
+            <div class="feedback-list" id="feedbackList"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <span data-i18n="copyright">Copyright Sampurna Neupane 2026</span>
     </div>
-  </section>
+  </footer>
 
-  <!-- ==================== ABOUT & QUICK STATS ==================== -->
-  <section id="about" class="py-16 sm:py-20 reveal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-12">
-        <span class="text-coral-500 text-xs font-bold uppercase tracking-widest" data-i18n="aboutTag">Get to know me</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2" data-i18n="aboutTitle">About Me</h2>
-      </div>
-
-      <!-- Personal Details Card -->
-      <div class="theme-card rounded-3xl p-6 sm:p-10 mb-10">
-        <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-          <div class="p-4 rounded-2xl theme-subtle">
-            <div class="w-10 h-10 rounded-xl bg-coral-500/15 text-coral-500 flex items-center justify-center mb-3">
-              <i data-lucide="user" class="w-5 h-5"></i>
-            </div>
-            <p class="text-xs text-muted font-semibold uppercase tracking-wide" data-i18n="lblFullName">Full Name</p>
-            <p class="font-display font-bold text-lg mt-1" data-i18n="heroName">Sampurna Neupane</p>
-          </div>
-
-          <div class="p-4 rounded-2xl theme-subtle">
-            <div class="w-10 h-10 rounded-xl bg-coral-500/15 text-coral-500 flex items-center justify-center mb-3">
-              <i data-lucide="cake" class="w-5 h-5"></i>
-            </div>
-            <p class="text-xs text-muted font-semibold uppercase tracking-wide" data-i18n="lblDob">Date of Birth</p>
-            <p class="font-display font-bold text-lg mt-1" data-i18n="valDob">2064/04/13 BS</p>
-          </div>
-
-          <div class="p-4 rounded-2xl theme-subtle">
-            <div class="w-10 h-10 rounded-xl bg-coral-500/15 text-coral-500 flex items-center justify-center mb-3">
-              <i data-lucide="home" class="w-5 h-5"></i>
-            </div>
-            <p class="text-xs text-muted font-semibold uppercase tracking-wide" data-i18n="lblAddress">Permanent & Temp Address</p>
-            <p class="font-display font-bold text-lg mt-1" data-i18n="valAddress">Bhimeshwor-6, Dolakha</p>
-          </div>
-
-          <div class="p-4 rounded-2xl theme-subtle">
-            <div class="w-10 h-10 rounded-xl bg-coral-500/15 text-coral-500 flex items-center justify-center mb-3">
-              <i data-lucide="map-pin" class="w-5 h-5"></i>
-            </div>
-            <p class="text-xs text-muted font-semibold uppercase tracking-wide" data-i18n="lblCurrent">Currently Living In</p>
-            <p class="font-display font-bold text-lg mt-1" data-i18n="valCurrent">Kathmandu, Nepal</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Animated Stat Counters -->
-      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
-        <div class="theme-card rounded-2xl p-6 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-extrabold text-coral-500 counter" data-target="5" data-suffix="+">0+</div>
-          <p class="text-xs sm:text-sm font-medium text-muted mt-2" data-i18n="statInstruments">Musical Instruments</p>
-        </div>
-        <div class="theme-card rounded-2xl p-6 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-extrabold text-coral-500 counter" data-target="5" data-suffix="+">0+</div>
-          <p class="text-xs sm:text-sm font-medium text-muted mt-2" data-i18n="statTech">Tech Stacks</p>
-        </div>
-        <div class="theme-card rounded-2xl p-6 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-extrabold text-coral-500 counter" data-target="2" data-suffix="+">0+</div>
-          <p class="text-xs sm:text-sm font-medium text-muted mt-2" data-i18n="statBooks">Featured Books</p>
-        </div>
-        <div class="theme-card rounded-2xl p-6 text-center">
-          <div class="font-display text-3xl sm:text-4xl font-extrabold text-coral-500 counter" data-target="100" data-suffix="%">0%</div>
-          <p class="text-xs sm:text-sm font-medium text-muted mt-2" data-i18n="statPassion">Passion & Curiosity</p>
-        </div>
-      </div>
+  <!-- Book Modal -->
+  <div class="modal-backdrop" id="bookModal" role="dialog" aria-modal="true">
+    <div class="card modal-box">
+      <h3 id="modalTitle"></h3>
+      <p class="muted" id="modalBody" style="margin-top:12px;"></p>
+      <button type="button" class="btn btn-primary" id="closeModal" style="margin-top:18px;">Close</button>
     </div>
-  </section>
+  </div>
 
-  <!-- ==================== SKILLS SECTION ==================== -->
-  <section id="skills" class="py-16 sm:py-20 theme-subtle reveal">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      <div class="text-center max-w-2xl mx-auto mb-10">
-        <span class="text-coral-500 text-xs font-bold uppercase tracking-widest" data-i18n="skillsTag">What I Do</span>
-        <h2 class="font-display text-3xl sm:text-4xl font-extrabold mt-2" data-i18n="skillsTitle">Skills & Expertise</h2>
-      </div>
+  <!-- Toast -->
+  <div class="toast" id="toast"></div>
 
-      <!-- Interactive Filter Tabs -->
-      <div class="flex flex-wrap justify-center gap-2 sm:gap-3 mb-10" id="skill-tabs">
-        <button data-filter="all" class="skill-tab active px-5 py-2.5 rounded-full text-sm font-semibold bg-coral-500 text-white shadow-md shadow-coral-500/25 transition-all cursor-pointer" data-i18n="tabAll">All Skills</button>
-        <button data-filter="music" class="skill-tab px-5 py-2.5 rounded-full text-
+  <script>
+    const state = {
+      lang: localStorage.getItem("sn_lang") || "en",
+      theme: localStorage.getItem("sn_theme") || "light",
+      tab: "all"
+    };
+
+    const i18n = {
+      en: {
+        brandName: "Sampurna Neupane",
+        navAbout: "About", navSkills: "Skills", navEducation: "Education",
+        navBooks: "Books", navConnect: "Connect", navFeedback: "Feedback",
+        heroEyebrow: "B.Sc. CSIT Student • Musician • Reader",
+        heroName: "Sampurna Neupane",
+        heroBio: "Originally from Bhimeshwor-6, Dolakha and currently living in Kathmandu, Nepal. I enjoy blending computer science, traditional Nepali musical instruments, and thoughtful literature.",
+        ctaConnect: "Connect With Me", ctaSkills: "Explore Skills", copyEmail: "Copy Email",
+        dobPill: "DOB: 2064/04/13 BS", addrPill: "Bhimeshwor-6, Dolakha", livePill: "Living in Kathmandu, Nepal",
+        cardSub: "B.Sc. CSIT • Far Western University",
+        stat1Title: "Music", stat1Sub: "Harmonium, Madal",
+        stat2Title: "Code", stat2Sub: "HTML, C, JS, SQL",
+        stat3Title: "Books", stat3Sub: "2 Read",
+        skillsEyebrow: "Capabilities", skillsTitle: "Skills & Craft",
+        tabAll: "All", tabMusic: "Musical Instruments", tabComputer: "Computer Basics", tabCoding: "Programming",
+        eduEyebrow: "Journey", eduTitle: "Academic Background",
+        edu3Title: "Bachelor in Computer Science and Information Technology (B.Sc. CSIT)",
+        edu3Place: "Far Western University • Currently Enrolled",
+        edu2Title: "Class 11 & 12", edu2Place: "Nobel Academy, New Baneshwor, Kathmandu",
+        edu1Title: "Up to Class 10", edu1Place: "The Rising Star School, Charikot, Dolakha",
+        booksEyebrow: "Reading Corner", booksTitle: "Books I've Read",
+        book1Title: "Ritto Aakash (रित्तो आकाश)",
+        book1Desc: "A reflective Nepali literary read exploring emotion, longing, and quiet human moments.",
+        book2Title: "Ek Sarko Maya (एक सर्को माया)",
+        book2Desc: "A memorable Nepali novel by GS Paudel known for its relationships and unexpected turns.",
+        readNote: "Read Notes",
+        connectEyebrow: "Social & Links", connectTitle: "Connect With Me", emailLabel: "Email: ",
+        fbEyebrow: "Guestbook", fbTitle: "Feedback", fbNameLabel: "Your Name",
+        fbMsgLabel: "Message", fbSubmit: "Send Feedback", fbRecent: "Recent Feedback",
+        copyright: "Copyright Sampurna Neupane 2026",
+        clockPrefix: "NPT",
+        roles: ["B.Sc. CSIT Student", "Harmonium & Madal Player", "Web & C Programmer", "Book Reader"],
+        emailCopied: "Email copied: sampurnan02@gmail.com",
+        feedbackSaved: "Feedback posted!",
+        books: {
+          ritto: { title: "Ritto Aakash (रित्तो आकाश)", body: "One of the books on my reading shelf—resonates with nostalgic Nepali storytelling." },
+          ekSarko: { title: "Ek Sarko Maya (एक सर्को माया)", body: "A novel by GS Paudel with memorable characters and a surprising narrative arc." }
+        }
+      },
+      ne: {
+        brandName: "सम्पर्ण न्यौपाने",
+        navAbout: "परिचय", navSkills: "सीपहरू", navEducation: "शैक्षिक पृष्ठभूमि",
+        navBooks: "पुस्तकहरू", navConnect: "सम्पर्क", navFeedback: "प्रतिक्रिया",
+        heroEyebrow: "बी.एस्सी. सीएसआइटी विद्यार्थी • वादक • पाठक",
+        heroName: "सम्पर्ण न्यौपाने",
+        heroBio: "स्थायी घर भीमेश्वर-६, दोलखा र हाल काठमाडौँ, नेपालमा बसोबास। म प्रविधि, मौलिक नेपाली बाजा र साहित्यलाई जोडेर रमाउँछु।",
+        ctaConnect: "सम्पर्क गर्नुहोस्", ctaSkills: "सीप हेर्नुहोस्", copyEmail: "इमेल कपी गर्नुहोस्",
+        dobPill: "जन्ममिति: २०६४/०४/१३ वि.सं.", addrPill: "भीमेश्वर-६, दोलखा", livePill: "हाल काठमाडौँ, नेपाल",
+        cardSub: "बी.एस्सी. सीएसआइटी • सुदूरपश्चिम विश्वविद्यालय",
+        stat1Title: "सङ्गीत", stat1Sub: "हार्मोनियम, मादल",
+        stat2Title: "कोडिङ", stat2Sub: "HTML, C, JS, SQL",
+        stat3Title: "पुस्तक", stat3Sub: "२ पठित",
+        skillsEyebrow: "क्षमता", skillsTitle: "सीप तथा दक्षता",
+        tabAll: "सबै", tabMusic: "बाजागाजा", tabComputer: "कम्प्युटर आधारभूत", tabCoding: "प्रोग्रामिङ",
+        eduEyebrow: "यात्रा", eduTitle: "शैक्षिक पृष्ठभूमि",
+        edu3Title: "स्नातक (B.Sc. CSIT)",
+        edu3Place: "सुदूरपश्चिम विश्वविद्यालय • अध्ययनरत",
+        edu2Title: "कक्षा ११ र १२", edu2Place: "नोबेल एकेडेमी, नयाँ बानेश्वर, काठमाडौँ",
+        edu1Title: "कक्षा १० सम्म", edu1Place: "द राइजिङ स्टार स्कुल, चरिकोट, दोलखा",
+        booksEyebrow: "पठन संसार", booksTitle: "मैले पढेका पुस्तकहरू",
+        book1Title: "रित्तो आकाश (Ritto Aakash)",
+        book1Desc: "भावना, संवेदना र जीवनका सूक्ष्म पक्ष समेटिएको नेपाली कृति।",
+        book2Title: "एक सर्को माया (Ek Sarko Maya)",
+        book2Desc: "जीएस पौडेलद्वारा लिखित स्मरणीय नेपाली उपन्यास।",
+        readNote: "टिप्पणी हेर्नुहोस्",
+        connectEyebrow: "सामाजिक सञ्जाल", connectTitle: "मसँग जोडिनुहोस्", emailLabel: "इमेल: ",
+        fbEyebrow: "अतिथि पुस्तिका", fbTitle: "प्रतिक्रिया", fbNameLabel: "तपाईंको नाम",
+        fbMsgLabel: "सन्देश", fbSubmit: "प्रतिक्रिया पठाउनुहोस्", fbRecent: "हालैका प्रतिक्रियाहरू",
+        copyright: "Copyright Sampurna Neupane 2026",
+        clockPrefix: "नेपाली समय",
+        roles: ["बी.एस्सी. सीएसआइटी विद्यार्थी", "हार्मोनियम तथा मादल वादक", "वेब र सी प्रोग्रामर", "पुस्तक पाठक"],
+        emailCopied: "इमेल कपी भयो: sampurnan02@gmail.com",
+        feedbackSaved: "प्रतिक्रिया सुरक्षित भयो!",
+        books: {
+          ritto: { title: "रित्तो आकाश", body: "मैले पढेका पुस्तकहरूमध्ये एक, जसले भावुक र गहिरो कथा भन्छ।" },
+          ekSarko: { title: "एक सर्को माया", body: "जीएस पौडेलको उपन्यास, जसको कथानक र मोडहरू रोचक छन्।" }
+        }
+      }
+    };
+
+    const skillsData = [
+      { cat: "music", enTitle: "Musical Instruments", neTitle: "नेपाली बाजागाजा", enDesc: "Harmonium, Madal, Octapad, Flute, and more.", neDesc: "हार्मोनियम, मादल, अक्टाप्याड, बाँसुरी आदि।" },
+      { cat: "computer", enTitle: "Computer Basics Diploma", neTitle: "कम्प्युटर आधारभूत डिप्लोमा", enDesc: "MS Word, PowerPoint, Adobe Photoshop, and daily office tools.", neDesc: "एमएस वर्ड, पावरपोइन्ट, एडोब फोटोसप आदि।" },
+      { cat: "coding", enTitle: "Web & Programming", neTitle: "वेब तथा प्रोग्रामिङ", enDesc: "HTML, CSS, C Programming, JavaScript, SQL, and more.", neDesc: "HTML, CSS, C प्रोग्रामिङ, JavaScript, SQL आदि।" }
+    ];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      setTimeout(() => el.classList.remove("show"), 2400);
+    }
+
+    function toNepaliDigits(str) {
+      const map = ["०", "१", "२", "३", "४", "५", "६", "७", "८", "९"];
+      return String(str).replace(/\d/g, d => map[d]);
+    }
+
+    function updateClock() {
+      const now = new Date();
+      const fmt = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kathmandu",
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      }).format(now);
+      const prefix = i18n[state.lang].clockPrefix;
+      const displayTime = state.lang === "ne" ? toNepaliDigits(fmt) : fmt;
+      document.getElementById("nepalClock").textContent = `${prefix}: ${displayTime}`;
+    }
+
+    function renderSkills() {
+      const grid = document.getElementById("skillsGrid");
+      const items = state.tab === "all" ? skillsData : skillsData.filter(s => s.cat === state.tab);
+      grid.innerHTML = items.map(s => `
+        <div class="card">
+          <h3>${state.lang === "ne" ? s.neTitle : s.enTitle}</h3>
+          <p class="muted" style="margin-top:8px;">${state.lang === "ne" ? s.neDesc : s.enDesc}</p>
+          <span class="tag">${s.cat.toUpperCase()}</span>
+        </div>
+      `).join("");
+    }
+
+    function applyTheme() {
+      document.documentElement.classList.toggle("dark", state.theme === "dark");
+      document.getElementById("themeToggle").textContent = state.theme === "dark" ? "☀️" : "🌙";
+      localStorage.setItem("sn_theme", state.theme);
+    }
+
+    function applyLang() {
+      const dict = i18n[state.lang];
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+      document.getElementById("langToggle").textContent = state.lang === "en" ? "नेपाली" : "English";
+      localStorage.setItem("sn_lang", state.lang);
+      updateClock();
+      renderSkills();
+    }
+
+    // Typing effect
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    function typeLoop() {
+      const roles = i18n[state.lang].roles;
+      const current = roles[roleIdx % roles.length];
+      const target = document.getElementById("typingText");
+      if (!deleting) {
+        charIdx++;
+        target.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) { deleting = true; setTimeout(typeLoop, 1400); return; }
+      } else {
+        charIdx--;
+        target.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) { deleting = false; roleIdx++; }
+      }
+      setTimeout(typeLoop, deleting ? 55 : 95);
+    }
+
+    // Feedback wall
+    function loadFeedback() {
+      const saved = JSON.parse(localStorage.getItem("sn_feedback") || "[]");
+      const list = document.getElementById("feedbackList");
+      if (!saved.length) {
+        list.innerHTML = `<p class="muted">No feedback yet. Be the first to leave a note!</p>`;
+        return;
+      }
+      list.innerHTML = saved.map(item => `
+        <div class="feedback-item">
+          <strong>${escapeHtml(item.name)}</strong>
+          <p class="muted" style="margin:6px 0 0;">${escapeHtml(item.message)}</p>
+        </div>
+      `).join("");
+    }
+
+    function escapeHtml(s) {
+      return String(s).replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
+
+    document.getElementById("feedbackForm").addEventListener("submit", e => {
+      e.preventDefault();
+      const name = document.getElementById("fbName").value.trim();
+      const message = document.getElementById("fbMessage").value.trim();
+      if (!name || !message) return;
+      const saved = JSON.parse(localStorage.getItem("sn_feedback") || "[]");
+      saved.unshift({ name, message });
+      localStorage.setItem("sn_feedback", JSON.stringify(saved.slice(0, 30)));
+      e.target.reset();
+      loadFeedback();
+      showToast(i18n[state.lang].feedbackSaved);
+    });
+
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        state.tab = btn.dataset.tab;
+        renderSkills();
+      });
+    });
+
+    document.getElementById("langToggle").addEventListener("click", () => {
+      state.lang = state.lang === "en" ? "ne" : "en";
+      applyLang();
+    });
+
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      state.theme = state.theme === "light" ? "dark" : "light";
+      applyTheme();
+    });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", async () => {
+      try { await navigator.clipboard.writeText("sampurnan02@gmail.com"); } catch {}
+      showToast(i18n[state.lang].emailCopied);
+    });
+
+    const modal = document.getElementById("bookModal");
+    document.querySelectorAll("[data-book]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const info = i18n[state.lang].books[btn.dataset.book];
+        document.getElementById("modalTitle").textContent = info.title;
+        document.getElementById("modalBody").textContent = info.body;
+        modal.classList.add("open");
+      });
+    });
+    document.getElementById("closeModal").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", e => { if (e.target === modal) modal.classList.remove("open"); });
+
+    applyTheme();
+    applyLang();
+    loadFeedback();
+    updateClock();
+    setInterval(updateClock, 1000);
+    typeLoop();
+  </script>
+</body>
+</html>
